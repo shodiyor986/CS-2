@@ -39,11 +39,11 @@ function texture(base,noise=28,repeat=1){
  for(let i=0;i<11000;i++){const a=Math.random()*noise/255;x.fillStyle=Math.random()>.5?'rgba(255,255,255,'+a+')':'rgba(0,0,0,'+a+')';x.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*4,1+Math.random()*4)}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeat,repeat);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
-const stone=new THREE.MeshStandardMaterial({map:texture('#b5a78d',38,3),roughness:.98});
-const paleStone=new THREE.MeshStandardMaterial({map:texture('#c6b99e',30,2),roughness:.98});
-const sand=new THREE.MeshStandardMaterial({map:texture('#aa9878',48,8),roughness:1});
-const darkStone=new THREE.MeshStandardMaterial({map:texture('#5c5548',45,2),roughness:.96});
-const wood=new THREE.MeshStandardMaterial({map:texture('#765638',38,2),roughness:.92});
+const stone=new THREE.MeshStandardMaterial({map:texture('#c9b99a',30,3),color:0xffffff,roughness:.98});
+const paleStone=new THREE.MeshStandardMaterial({map:texture('#ded0b2',24,2),color:0xffffff,roughness:.98});
+const sand=new THREE.MeshStandardMaterial({map:texture('#c4ae86',35,8),color:0xffffff,roughness:1});
+const darkStone=new THREE.MeshStandardMaterial({map:texture('#827764',32,2),color:0xffffff,roughness:.96});
+const wood=new THREE.MeshStandardMaterial({map:texture('#94714b',30,2),color:0xffffff,roughness:.92});
 const metal=mat(0x343a3a,.45,.7),blueMetal=mat(0x344e58,.55,.45),redMetal=mat(0x78513a,.55,.35);
 function addBox(x,y,z,sx,sy,sz,material,solid=true){
  const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);
@@ -73,14 +73,17 @@ function addArch(x,z,orientation='z'){
 function createDustII(){
  // Large playable Dust II-inspired layout: T spawn -> mid -> A/B routes.
  worldSolids=[];bots=[];
- scene=new THREE.Scene();scene.background=new THREE.Color(0xc1bcae);scene.fog=new THREE.Fog(0xc1bcae,48,125);
+ scene=new THREE.Scene();scene.background=new THREE.Color(0xd9e7f2);scene.fog=new THREE.Fog(0xd9e7f2,105,230);
  camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,220);camera.position.set(0,1.68,34);camera.rotation.order='YXZ';
  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;game.replaceChildren(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xe8efff,0x6a5944,1.65));
- const sun=new THREE.DirectionalLight(0xffe0b5,3.15);sun.position.set(-32,55,24);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
- sun.shadow.camera.left=-65;sun.shadow.camera.right=65;sun.shadow.camera.top=65;sun.shadow.camera.bottom=-65;scene.add(sun);
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.55;game.replaceChildren(renderer.domElement);
+ // Bright outdoor daylight setup with soft fill so walls and player models stay visible.
+ scene.add(new THREE.HemisphereLight(0xf3f7ff,0xb0a18a,2.35));
+ scene.add(new THREE.AmbientLight(0xffffff,1.15));
+ const fill=new THREE.DirectionalLight(0xd8e8ff,1.35);fill.position.set(30,18,-35);scene.add(fill);
+ const sun=new THREE.DirectionalLight(0xffe8c5,4.2);sun.position.set(-32,55,24);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ sun.shadow.camera.left=-65;sun.shadow.camera.right=65;sun.shadow.camera.top=65;sun.shadow.camera.bottom=-65;sun.shadow.bias=-0.00025;sun.shadow.normalBias=0.035;sun.shadow.radius=5;scene.add(sun);
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(150,150),sand);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
  // Perimeter and T spawn courtyard (south)
  addWall(-29,16,1,48,6);addWall(29,16,1,48,6);addWall(0,40,58,1,6);
