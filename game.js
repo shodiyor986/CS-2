@@ -217,6 +217,8 @@ function startGame(){
  createDustII();buildWeapon();started=true;locked=false;
  for(let i=0;i<8;i++){const spots=[[-19,-39],[-14,-27],[-3,-4],[4,-16],[19,-24],[20,-46],[0,-54],[-18,5]];spawnBot(spots[i][0],spots[i][1],i)}
  renderer.domElement.requestPointerLock();sound('click');
+  // Start the render loop so the 3D world is actually drawn.
+  animate();
 }
 function exitGame(){
  if(document.pointerLockElement)document.exitPointerLock();started=false;locked=false;gameOver=false;
