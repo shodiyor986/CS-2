@@ -72,8 +72,9 @@ function addArch(x,z,orientation='z'){
 }
 function createDustII(){
  // Large playable Dust II-inspired layout: T spawn -> mid -> A/B routes.
+ worldSolids=[];bots=[];
  scene=new THREE.Scene();scene.background=new THREE.Color(0xc1bcae);scene.fog=new THREE.Fog(0xc1bcae,48,125);
- camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,220);camera.position.set(0,1.68,42);camera.rotation.order='YXZ';
+ camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,220);camera.position.set(0,1.68,34);camera.rotation.order='YXZ';
  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;game.replaceChildren(renderer.domElement);
@@ -87,8 +88,8 @@ function createDustII(){
  // Middle lane and mid doors
  addWall(-10,-10,1,22,5);addWall(10,-10,1,22,5);
  addWall(-19,-22,20,1,5);addWall(19,-22,20,1,5);
- addBox(0,2.3,-13,5.4,4.6,.8,darkStone,true); // mid doors divider
  addBox(-2.5,2.2,-13,1.4,4.4,.5,wood,true);addBox(2.5,2.2,-13,1.4,4.4,.5,wood,true);
+ addBox(0,4.45,-13,5.4,.55,.8,darkStone,true); // lintel above open mid doors
  // B tunnels (west corridor) and B site
  addWall(-22,-2,1,30,5);addWall(-15,-2,1,30,5);addWall(-18.5,-17,8,1,5);
  addWall(-22,-29,1,16,5);addWall(-15,-29,1,16,5);
@@ -135,7 +136,7 @@ function createDustII(){
   if(Math.abs(x)<30&&z<40&&z>-60)continue;
   const trunk=addCylinder(x,.9,z,.18,1.8,mat(0x5c4835));const crown=new THREE.Mesh(new THREE.SphereGeometry(1.4,8,6),mat(0x6d7651));crown.position.set(x,2.2,z);scene.add(crown);
  }
- bots=[];worldSolids=worldSolids.filter(b=>b&&b.isBox3);
+ bots=[];
  clock=new THREE.Clock();
 }
 function loadModel(url){
@@ -209,7 +210,7 @@ function getZone(){
 }
 function startGame(){
  menu.style.display='none';$('panel').style.display='none';game.style.display='block';hud.style.display='block';pause.style.display='none';
- health=100;kills=0;mag=30;reserve=90;reloading=false;gameOver=false;yaw=Math.PI;pitch=0;zone='T SPAWN';updateHud();
+ health=100;kills=0;mag=30;reserve=90;reloading=false;gameOver=false;yaw=0;pitch=0;zone='T SPAWN';updateHud();
  createDustII();buildWeapon();started=true;locked=false;
  for(let i=0;i<8;i++){const spots=[[-19,-39],[-14,-27],[-3,-4],[4,-16],[19,-24],[20,-46],[0,-54],[-18,5]];spawnBot(spots[i][0],spots[i][1],i)}
  renderer.domElement.requestPointerLock();sound('click');
